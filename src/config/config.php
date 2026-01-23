@@ -13,4 +13,4 @@ define('APP_NAME', 'TaskManager');
 define('APP_DEBUG', true);
 
 // Base URL pour les liens (ajuster selon l'environnement)
-define('BASE_URL', '/public/');
+define('BASE_URL', $_ENV['BASE_URL'] ?? '/public/');
