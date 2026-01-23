@@ -1,104 +1,108 @@
-# TaskManager - Application PHP/MySQL
+# TaskManager - Application PHP/MySQL avec Docker
 
-Application de gestion de tâches (CRUD) en PHP avec architecture MVC.
+Application de gestion de tâches (CRUD) en PHP avec architecture MVC, dockerisée.
 
 ## Prérequis
 
-- **PHP 8.0+** installé sur la machine
-- **VSCode** avec l'extension [PHP Server](https://marketplace.visualstudio.com/items?itemName=brapifra.phpserver)
+- **Docker** et **Docker Compose** installés
+- **PHP 8.0+** (optionnel, pour tester l'app sans Docker)
+- **VSCode** avec l'extension [PHP Server](https://marketplace.visualstudio.com/items?itemName=brapifra.phpserver) (optionnel)
+
+## Lancement rapide
+
+```bash
+# 1. Cloner le projet
+git clone https://github.com/Joepok77/-Dockeriser-un-projet-PHP-MySQL.git
+cd sujet1_Dockeriser
+
+# 2. Créer le fichier .env à partir du template
+cp .env.example .env
+
+# 3. Lancer MySQL
+docker compose up -d db
+
+# 4. Vérifier que MySQL est prêt (STATUS = healthy)
+docker compose ps
+```
+
+## À propos du fichier .env
+
+**Important** : Les mots de passe dans `.env` ne sont pas vérifiés — ils sont **créés** !
+
+Quand vous lancez `docker compose up` pour la première fois :
+- MySQL lit les variables `MYSQL_USER` et `MYSQL_PASSWORD`
+- MySQL **crée** cet utilisateur avec ce mot de passe
+- Vous pouvez donc mettre n'importe quel mot de passe, c'est vous qui le définissez
+
+> Le fichier `.env` n'est jamais versionné (présent dans `.gitignore`) pour des raisons de sécurité.
+
+## Commandes Docker essentielles
+
+| Commande | Description |
+|----------|-------------|
+| `docker compose up -d db` | Démarrer MySQL |
+| `docker compose logs -f db` | Voir les logs MySQL |
+| `docker compose ps` | Vérifier l'état des conteneurs |
+| `docker compose down` | Arrêter (conserve les données) |
+| `docker compose down -v` | Arrêter + supprimer les données |
+
+## Tester MySQL
+
+```bash
+# Vérifier que la base et les tables existent
+docker compose exec db mysql -u taskuser -ptaskpassword taskmanager -e "SHOW TABLES;"
+
+# Résultat attendu :
+# +-----------------------+
+# | Tables_in_taskmanager |
+# +-----------------------+
+# | tasks                 |
+# +-----------------------+
+```
 
 ## Structure du projet
 
 ```
 sujet1_Dockeriser/
-├── public/                 # Point d'entrée web (DocumentRoot)
-│   ├── index.php           # Point d'entrée unique
+├── public/                 
+│   ├── index.php
+│   ├── .htaccess
 │   ├── css/
-│   │   └── style.css
 │   └── js/
-│       └── app.js
-├── src/                    # Code source PHP (MVC)
-│   ├── App.php             # Bootstrap + Routeur
+├── src/                     
+│   ├── App.php
 │   ├── config/
-│   │   └── config.php      # Configuration (BDD, App)
 │   ├── Controller/
-│   │   └── TaskController.php
 │   ├── Model/
-│   │   └── Task.php
 │   └── View/
-│       ├── layouts/
-│       │   ├── header.php
-│       │   └── footer.php
-│       └── tasks/
-│           ├── index.php   # Liste des tâches
-│           └── form.php    # Formulaire création/édition
-└── database/
-    ├── Database.php        # Classe de connexion PDO
-    └── init.sql            # Script d'initialisation SQL
+├── database/
+│   ├── Database.php        
+│   └── init.sql            
+├── docker-compose.yml       
+├── .env.example             
+└── .env                     
 ```
 
-## Installation et lancement
+## Troubleshooting
 
-### 1. Cloner/Télécharger le projet
+### Port 3306 déjà utilisé
+```
+Error: bind: address already in use
+```
+**Solution** : Modifier `MYSQL_PORT=3307` dans `.env`
 
+### MySQL ne démarre pas
 ```bash
-git clone <url-du-repo>
-cd sujet1_Dockeriser
+# Voir les logs détaillés
+docker compose logs db
+
+# Reset complet et relancer
+docker compose down -v
+docker compose up -d db
 ```
 
-### 2. Lancer le serveur PHP
-
-**Option A : Avec VSCode (recommandé)**
-
-1. Ouvrir le projet dans VSCode
-2. Ouvrir le fichier `public/index.php`
-3. Clic droit → **"PHP Server: Serve Project"**
-4. Le navigateur s'ouvre automatiquement
-
-**Option B : En ligne de commande**
-
+### Vérifier le healthcheck
 ```bash
-cd public
-php -S localhost:3000
+docker compose ps
+# La colonne STATUS doit afficher "(healthy)"
 ```
-
-### 3. Accéder à l'application
-
-Ouvrir dans le navigateur :
-```
-http://localhost:3000/public/index.php
-```
-
-## Ce que vous devriez voir
-
-L'application s'affiche avec :
-- Un header "TaskManager" avec le bouton "+ Nouvelle tâche"
-- Un message d'alerte jaune "Base de données non connectée" (normal sans MySQL)
-- La section "Mes Tâches" avec le bouton "Créer ma première tâche"
-- Un footer
-
-**Note** : Sans base de données MySQL connectée, les fonctionnalités CRUD ne fonctionnent pas encore. L'interface s'affiche mais les données ne peuvent pas être enregistrées.
-
-## Configuration
-
-Le fichier `src/config/config.php` contient la configuration :
-
-```php
-// Base de données
-define('DB_HOST', 'localhost');
-define('DB_PORT', '3306');
-define('DB_NAME', 'taskmanager');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-
-// Application
-define('APP_NAME', 'TaskManager');
-define('BASE_URL', '/public/');
-```
-
-## Prochaines étapes
-
-La partie Docker (à venir) permettra de :
-- Lancer MySQL automatiquement dans un conteneur
-- Avoir la persistance des données
-- Tout démarrer avec une seule commande : `docker compose up -d`
