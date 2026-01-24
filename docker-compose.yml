@@ -19,7 +19,9 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
-
+    depends_on:
+      db:
+        condition: service_healthy
   app:
     build: .
     container_name: taskmanager_app
