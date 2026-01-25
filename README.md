@@ -39,6 +39,17 @@ Quand vous lancez `docker compose up` pour la première fois :
 
 > Le fichier `.env` n'est jamais versionné (présent dans `.gitignore`) pour des raisons de sécurité.
 
+## Commandes Make
+
+Le projet inclut un Makefile pour simplifier l'utilisation :
+
+| Commande | Description |
+|----------|-------------|
+| `make up` | Démarrer tous les services |
+| `make down` | Arrêter les services |
+| `make logs` | Voir les logs en temps réel |
+| `make reset` | Reset complet (arrêt + suppression volumes + relance) |
+
 ## Commandes Docker essentielles
 
 | Commande | Description |
@@ -72,6 +83,8 @@ sujet1_Dockeriser/
 │   └── init.sql             # Script d'initialisation SQL
 ├── Dockerfile               # Image PHP/Apache personnalisée
 ├── docker-compose.yml       # Configuration des services
+├── Makefile                 # Commandes courtes
+├── reset.sh                 # Script de reset complet
 ├── .env.example             # Template des variables
 └── .env                     # Variables d'environnement (non versionné)
 ```
