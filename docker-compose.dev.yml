@@ -1,0 +1,52 @@
+# docker compose pour environnement de dev
+# cmd : docker compose -f docker-compose.dev.yml up -d
+services:
+  db:
+    image: mysql:8.0
+    container_name: taskmanager_db_dev
+    # pour que cela ne restart pas automatiquement apres reboot de la machine
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql_data_dev:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: taskmanager_app_dev
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    volumes:
+      # bind mounts pour que les modifs locales soient prises en compte
+      - ./public:/var/www/html/public
+      - ./src:/var/www/html/src
+      - ./database:/var/www/html/database
+    environment:
+      DB_HOST: ${DB_HOST:-db}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_NAME: ${DB_NAME:-taskmanager}
+      DB_USER: ${DB_USER:-taskuser}
+      DB_PASSWORD: ${DB_PASSWORD}
+      BASE_URL: ${BASE_URL:-/}
+
+volumes:
+  mysql_data_dev:
+    driver: local
