@@ -1,0 +1,13 @@
+.git
+.gitignore
+*.md
+docker-compose*.yml
+.dockerignore
+# IDE
+.vscode/
+.idea/
+# OS
+.DS_Store
+Thumbs.db
+.env
+.env.example
