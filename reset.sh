@@ -1,18 +1,45 @@
 #!/bin/bash
 
-echo "Arrêt des conteneurs..."
-docker-compose down
+set -e
+
+ENV=${1:-dev}
+
+if [ "$ENV" != "dev" ] && [ "$ENV" != "prod" ]; then
+    echo "Environnement invalide. Usage: ./reset.sh [dev|prod]"
+    exit 1
+fi
+
+if [ "$ENV" = "dev" ]; then
+    COMPOSE_FILE="docker-compose.dev.yml"
+    PORT="8080"
+else
+    COMPOSE_FILE="docker-compose.prod.yml"
+    PORT="80"
+fi
+
+echo "Reset de l'environnement $ENV..."
+echo ""
+
+echo "Arret des conteneurs..."
+docker compose -f "$COMPOSE_FILE" down --remove-orphans
 
 echo "Suppression des volumes..."
-docker-compose down -v
+docker compose -f "$COMPOSE_FILE" down -v
 
-echo "Nettoyage des conteneurs et images orphelines..."
-docker-compose down --remove-orphans
+echo "Nettoyage des images..."
+docker image prune -f
 
-echo "Relance propre du projet..."
-docker-compose up -d --build
+echo "Reconstruction et relance..."
+docker compose -f "$COMPOSE_FILE" up -d --build
 
-echo "Reset terminé. Les conteneurs sont maintenant en cours d'exécution."
 echo ""
-echo "Statut des conteneurs :"
-docker-compose ps
+echo "Attente du demarrage..."
+sleep 5
+
+echo ""
+echo "Reset termine."
+echo ""
+echo "Statut:"
+docker compose -f "$COMPOSE_FILE" ps
+echo ""
+echo "Application: http://localhost:$PORT"
