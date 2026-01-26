@@ -4,7 +4,7 @@ services:
   db:
     image: mysql:8.0
     container_name: taskmanager_db_dev
-    # pour que cela ne restart pas automatiquement apres reboot de la machine
+    # pour que cela ne restart pas automatiquement apres avoir arrete  manuellement
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
