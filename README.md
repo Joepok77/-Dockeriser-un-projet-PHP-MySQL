@@ -396,3 +396,51 @@ Vérifier que :
 ### CSS ne charge pas
 
 Vérifier que `BASE_URL=/` dans `.env` (pas `/public/`)
+
+---
+
+## Commandes testées après l'oral
+
+Voici les captures d'écran des commandes Docker exécutées pour démontrer le bon fonctionnement du projet :
+
+### Entrer dans un conteneur et voir les variables d'environnement
+
+`docker exec -it taskmanager_app_dev bash` puis `ls` et `env`
+
+![docker exec + env](public/images/01-docker.png)
+
+### Volumes Docker
+
+`docker volume ls`
+
+![docker volume ls](public/images/02-docker.png)
+
+### Réseaux Docker
+
+`docker network ls`
+
+![docker network ls](public/images/03-docker.png)
+
+### Statistiques des conteneurs (CPU, RAM)
+
+`docker stats --no-stream`
+
+![docker stats](public/images/04-docker.png)
+
+### Utilisation disque Docker
+
+`docker system df`
+
+![docker system df](public/images/05-docker.png)
+
+### Scan de sécurité de l'image
+
+`docker scout cves sujet1_dockeriser-app`
+
+![docker scout cves](public/images/06-docker.png)
+
+### Requête MySQL dans le conteneur
+
+`docker compose -f docker-compose.dev.yml exec db mysql -u taskuser -ptaskpassword taskmanager -e "SELECT COUNT(*) FROM tasks;"`
+
+![mysql query](public/images/07-docker.png)
