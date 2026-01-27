@@ -2,7 +2,7 @@
 
 Application de gestion de tâches (CRUD) en PHP avec architecture MVC, entièrement dockerisée avec support des environnements dev et prod.
 
-## 📋 Description du projet
+## Description du projet
 
 Ce projet est une application web de gestion de tâches développée en **PHP 8.2** avec une architecture **MVC** (Model-View-Controller). L'application permet de :
 - ✅ Créer, lire, modifier et supprimer des tâches (CRUD complet)
@@ -19,13 +19,13 @@ Ce projet est une application web de gestion de tâches développée en **PHP 8.
 - **Containerisation** : Docker & Docker Compose
 - **Orchestration** : Makefile pour simplifier les commandes
 
-## 🔧 Prérequis
+## Prérequis
 
 - **Docker** (v20.10+) et **Docker Compose** (v2.0+) installés
 - **Make** (optionnel, pour utiliser le Makefile)
 - **Git** pour cloner le projet
 
-## 🚀 Lancement rapide
+## Lancement rapide
 
 ### Environnement de développement
 
@@ -69,7 +69,7 @@ Quand vous lancez `docker compose up` pour la première fois :
 
 > Le fichier `.env` n'est jamais versionné (présent dans `.gitignore`) pour des raisons de sécurité.
 
-## 🛠️ Commandes Make
+## Commandes Make
 
 Le projet inclut un Makefile pour simplifier l'utilisation :
 
@@ -104,7 +104,7 @@ Le projet inclut un Makefile pour simplifier l'utilisation :
 | `docker compose down` | Arrêter (conserve les données) |
 | `docker compose down -v` | Arrêter + supprimer les données |
 
-## 📁 Structure du projet
+## Structure du projet
 
 ```
 -Dockeriser-un-projet-PHP-MySQL/
@@ -143,7 +143,7 @@ Le projet inclut un Makefile pour simplifier l'utilisation :
 └── .env                         # Variables d'environnement (non versionné)
 ```
 
-## 🔍 Différences Dev vs Prod
+## Différences Dev vs Prod
 
 ### Environnement de développement (`docker-compose.dev.yml`)
 
@@ -166,7 +166,7 @@ Le projet inclut un Makefile pour simplifier l'utilisation :
   - Healthcheck HTTP intégré
 - **Usage** : Déploiement en environnement de production
 
-## 🏗️ Architecture Docker
+## Architecture Docker
 
 ### Services
 
@@ -211,7 +211,7 @@ Le projet inclut un Makefile pour simplifier l'utilisation :
 - Healthcheck HTTP intégré
 ```
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### Port 3306 déjà utilisé (MySQL)
 
@@ -253,7 +253,7 @@ make reset        # Environnement dev
 make prod-reset   # Environnement prod
 ```
 
-## 📚 Commandes Docker détaillées
+## Commandes Docker détaillées
 
 ### Développement
 
@@ -281,7 +281,7 @@ make prod-reset   # Environnement prod
 | `docker compose -f docker-compose.prod.yml down` | Arrêter (conserve les données) |
 | `docker compose -f docker-compose.prod.yml restart` | Redémarrer les services |
 
-## 🔐 Sécurité
+##  Sécurité
 
 ### Bonnes pratiques implémentées
 
@@ -302,7 +302,7 @@ make prod-reset   # Environnement prod
 - 🔒 Configurer un reverse proxy (Nginx, Traefik)
 - 🔒 Scanner les images pour les vulnérabilités
 
-## 🧪 Tests et validation
+## Tests et validation
 
 ### Vérifier le bon fonctionnement
 
@@ -321,7 +321,7 @@ make dev-logs
 docker compose -f docker-compose.dev.yml exec db mysql -u taskuser -p -e "SHOW DATABASES;"
 ```
 
-## 📝 Fonctionnalités de l'application
+##  Fonctionnalités de l'application
 
 ### CRUD complet
 
@@ -343,7 +343,7 @@ docker compose -f docker-compose.dev.yml exec db mysql -u taskuser -p -e "SHOW D
 - `medium` : Moyenne
 - `high` : Haute
 
-## 🚀 Déploiement
+##  Déploiement
 
 ### Sur un serveur de production
 
@@ -444,3 +444,16 @@ Voici les captures d'écran des commandes Docker exécutées pour démontrer le 
 `docker compose -f docker-compose.dev.yml exec db mysql -u taskuser -ptaskpassword taskmanager -e "SELECT COUNT(*) FROM tasks;"`
 
 ![mysql query](public/images/07-docker.png)
+
+### Adminer - Interface web d'administration MySQL (optionnel)
+
+Accès : <http://localhost:8081>
+
+Connexion avec les identifiants du fichier `.env` :
+
+- **Serveur** : `db`
+- **Utilisateur** : valeur de `MYSQL_USER` (ex: taskuser)
+- **Mot de passe** : valeur de `MYSQL_PASSWORD` (ex: taskpassword)
+- **Base de données** : valeur de `MYSQL_DATABASE` (ex: taskmanager)
+
+![Adminer](public/images/adminer_docker_sujet_1.png)

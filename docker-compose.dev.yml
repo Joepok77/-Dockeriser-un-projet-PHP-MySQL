@@ -47,6 +47,18 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
       BASE_URL: ${BASE_URL:-/}
 
+  # Optionnel : interface web pour administrer MySQL
+  adminer:
+    image: adminer:latest
+    container_name: taskmanager_adminer
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "8081:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+
 volumes:
   mysql_data_dev:
     driver: local
